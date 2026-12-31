@@ -25,7 +25,7 @@
     guide: ['症状用药参考', '先排红旗信号，再看基础护理与非处方药说明书参考'],
     meds: ['最近用药管理', '用药疗程、今日服药打卡与历史效果/副作用追踪'],
     daily: ['睡眠与手心出汗日记', '记录每天的睡眠时长、质量与手心出汗，发现身体节律'],
-    library: ['常用药科普', '常见非处方药成分、用法用量、禁忌与搭配误区']
+    library: ['常用药科普', '常见药品包装识别、规格用量速览、禁忌与搭配误区（31 种）']
   };
 
   var currentView = 'dashboard';
@@ -62,7 +62,30 @@
     }
   }
 
+  function openLightbox(src, title, caption) {
+    var root = document.getElementById('lightbox-root');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'lightbox-root';
+      document.body.appendChild(root);
+    }
+    root.innerHTML =
+      '<div class="lightbox-overlay" data-lb-bg="1">' +
+        '<div class="lightbox-box" role="dialog" aria-modal="true" aria-label="包装图预览">' +
+          '<div class="lightbox-head"><strong>' + esc(title) + '</strong><button class="icon-btn" type="button" data-lb-close="1" aria-label="关闭大图">×</button></div>' +
+          '<div class="lightbox-stage"><img src="' + esc(src) + '" alt="' + esc(title) + '" /></div>' +
+          '<p class="lightbox-caption">' + esc(caption || '') + '（包装图片仅作识别参考，版权归原品牌方/图片来源方所有；请以药盒说明书为准）</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function closeLightbox() {
+    var root = document.getElementById('lightbox-root');
+    if (root) root.innerHTML = '';
+  }
+
   function closeModal() {
+    closeLightbox();
     document.getElementById('modal-root').innerHTML = '';
     if (pendingConfirmResolve) {
       var r = pendingConfirmResolve;
@@ -363,7 +386,7 @@
   function medSelectOptions(selectedId) {
     var opts = '<option value=""' + (!selectedId ? ' selected' : '') + '>自定义药品（手动输入名称）</option>';
     D.MED_LIBRARY.forEach(function (m) {
-      opts += '<option value="' + m.id + '"' + (m.id === selectedId ? ' selected' : '') + '>' + esc(m.name) + '（' + esc(m.category) + '）</option>';
+      opts += '<option value="' + m.id + '"' + (m.id === selectedId ? ' selected' : '') + '>' + (m.rxStatus === 'Rx' ? '【处方药】' : '') + esc(m.name) + '（' + esc(m.category) + '）</option>';
     });
     return opts;
   }
@@ -505,6 +528,7 @@
     var routeOpts = routes.map(function (r) { return '<option value="' + r + '"' + (routeVal === r ? ' selected' : '') + '>' + r + '</option>'; }).join('');
 
     var body =
+      (lib && lib.rxStatus === 'Rx' ? '<div class="rx-banner mb-16">⚠ 处方药方案提醒：本品为处方抗生素，须凭医生处方使用。请按医生医嘱填写单次剂量与疗程，切勿症状稍好就自行停药或与他人分享。</div>' : '') +
       '<div class="field mb-16"><label class="field-label" for="p-lib">从常用药库选择</label><select class="select" id="p-lib" data-live="p-lib">' + medSelectOptions(libId) + '</select></div>' +
       '<div class="form-grid-2 mb-16">' +
         '<div class="field"><label class="field-label" for="p-name">药品名称<span class="req">*</span></label><input class="input" id="p-name" value="' + esc(nameVal || '') + '" placeholder="如：布洛芬缓释胶囊" /></div>' +
@@ -588,10 +612,41 @@
     var safety = ZY.checkOptionSafety(m);
     function listHtml(arr) { return '<ul class="detail-list">' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 
+    var galleryHtml = '';
+    if (m.packaging && m.packaging.length) {
+      galleryHtml = '<div class="pack-gallery">' + m.packaging.map(function (p, idx) {
+        return '<div class="pack-photo-card">' +
+          '<button type="button" class="pack-photo-btn" data-action="zoom-pack" data-med-id="' + m.id + '" data-pack-idx="' + idx + '" title="点击放大包装图">' +
+            '<div class="pack-photo-stage"><img src="' + esc(p.src) + '" alt="' + esc(p.brand || m.name) + '" /><span class="pack-float-label">点击放大</span></div>' +
+          '</button>' +
+          '<div class="pack-brand">' + esc(p.brand || m.name) + '</div>' +
+          '<div class="pack-caption">' + esc(p.caption || '') + '</div>' +
+          '<div class="pack-source">包装图来源：' + esc(p.domain || '公开商品资料') + '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+    var quickCard =
+      '<div class="spec-quick-card">' +
+        '<h4>📦 规格与用量速览（对照左图看药盒）</h4>' +
+        '<div class="spec-kv"><span>药品类别</span><strong>' + (m.rxStatus === 'Rx' ? '处方药（Rx）· 须医生处方' : '非处方药（OTC）· 可自行购用') + '</strong></div>' +
+        '<div class="spec-kv"><span>使用方式</span><strong>' + esc(m.route) + '</strong></div>' +
+        '<div class="spec-kv"><span>成人单次参考量</span><strong>' + esc(m.defaultDose) + '</strong></div>' +
+        '<div class="spec-kv"><span>常见频次</span><strong>' + esc(m.freqShort || '按说明书') + '</strong></div>' +
+        '<div class="spec-kv" style="display:block;padding-top:9px"><span style="display:block;margin-bottom:3px">疗程 / 停药上限</span><strong style="display:block;text-align:left;font-weight:600;color:var(--brand-deep)">' + esc(m.limits) + '</strong></div>' +
+        '<div class="small muted mt-8">* 速览数字仅对应常见规格，如包装标注规格不同请以下方完整说明书或药盒为准。</div>' +
+      '</div>';
+
+    var rxBanner = m.rxStatus === 'Rx'
+      ? '<div class="rx-banner mb-16">⚠ 本品为处方药（Rx）：需凭执业医师处方购买和使用，不可自行当普通 OTC 感冒药服用。青霉素过敏者可发生严重甚至致命的过敏性休克。</div>'
+      : '';
+
     var body =
-      '<div class="tag-row mb-12"><span class="badge badge-teal">' + esc(m.category) + '</span><span class="badge badge-gray">途径：' + esc(m.route) + '</span>' +
+      '<div class="tag-row mb-12"><span class="badge ' + (m.rxStatus === 'Rx' ? 'rx-tag' : 'badge-teal') + '">' + (m.rxStatus === 'Rx' ? '处方药 Rx' : 'OTC 非处方药') + '</span><span class="badge badge-teal">' + esc(m.category) + '</span><span class="badge badge-gray">途径：' + esc(m.route) + '</span>' +
         (m.id === 'adapalene' ? '<span class="badge badge-coral">孕妇/备孕禁用</span>' : '') + '</div>' +
       '<p style="font-size:14px;color:var(--ink-2);line-height:1.75;margin-bottom:14px">' + esc(m.tagline) + '</p>' +
+      rxBanner +
+      '<div class="detail-top-grid">' + galleryHtml + quickCard + '</div>' +
       '<div class="safety-badge safety-' + safety.level + ' mb-16">' + esc(safety.text) + '</div>' +
       '<div class="detail-section"><h4>适用症状 / 功能主治</h4><p>' + esc(m.indications) + '</p></div>' +
       '<div class="detail-section"><h4>成分与作用原理</h4><p>' + esc(m.ingredients) + '</p><p class="mt-8 small muted">' + esc(m.mechanism) + '</p></div>' +
@@ -604,9 +659,9 @@
     openModal({
       title: m.name,
       subtitle: m.en + ' · 科普内容仅供参考，具体以所购药盒说明书为准',
-      size: 'modal-lg',
+      size: 'modal-xl',
       body: body,
-      foot: '<span class="small muted">OTC 非处方药 · 合理用药</span><div class="modal-foot-right">' +
+      foot: '<span class="small muted">' + (m.rxStatus === 'Rx' ? '处方药 Rx · 须遵医嘱' : 'OTC 非处方药 · 合理用药') + '</span><div class="modal-foot-right">' +
         '<button class="btn btn-soft" type="button" data-action="detail-plan" data-med-id="' + m.id + '">+ 加入用药方案</button>' +
         '<button class="btn btn-primary" type="button" data-action="detail-log" data-med-id="' + m.id + '">记一次用药</button></div>'
     });
@@ -809,6 +864,12 @@
   document.addEventListener('click', function (e) {
     // 弹窗遮罩与关闭按钮
     if (e.target.getAttribute('data-backdrop')) { closeModal(); return; }
+    // 包装图放大灯箱优先处理（不关闭底层详情弹窗）
+    var lbRoot = document.getElementById('lightbox-root');
+    if (lbRoot && lbRoot.innerHTML) {
+      if (e.target.hasAttribute('data-lb-bg') || e.target.closest('[data-lb-close]')) { closeLightbox(); return; }
+      return;
+    }
     if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
     if (e.target.closest('[data-confirm-cancel]')) { finishConfirm(false); return; }
     if (e.target.closest('[data-confirm-yes]')) { finishConfirm(true); return; }
@@ -998,10 +1059,26 @@
         break;
       }
 
+      case 'zoom-pack': {
+        var zm = ZY.medById(actEl.getAttribute('data-med-id'));
+        var zIdx = Number(actEl.getAttribute('data-pack-idx') || 0);
+        if (zm && zm.packaging && zm.packaging[zIdx]) {
+          var zp = zm.packaging[zIdx];
+          openLightbox(zp.src, (zp.brand || zm.name) + ' · ' + zm.name, zp.caption || '');
+        }
+        break;
+      }
       case 'open-med-detail': openMedDetail(actEl.getAttribute('data-med-id')); break;
       case 'detail-plan': {
         var did = actEl.getAttribute('data-med-id');
-        openMedPlanModal({ medId: did });
+        var dm = ZY.medById(did);
+        if (dm && dm.rxStatus === 'Rx') {
+          askConfirm('本品为处方药（须医生处方）', '【' + esc(dm.name) + '】属于处方药抗生素，需凭医生处方使用，且青霉素过敏者可能产生严重过敏反应。请确认你已经就诊并由医生开具了处方。', '已由医生开处方，继续', false).then(function (ok) {
+            if (ok) openMedPlanModal({ medId: did });
+          });
+        } else {
+          openMedPlanModal({ medId: did });
+        }
         break;
       }
       case 'detail-log': openMedLogModal({ medId: actEl.getAttribute('data-med-id') }); break;
@@ -1219,6 +1296,7 @@
         document.getElementById('ml-name').value = m.name;
         document.getElementById('ml-dose').value = m.defaultDose;
         document.getElementById('ml-route').value = m.route;
+        if (m.rxStatus === 'Rx') toast('处方药提醒：' + m.name + ' 须遵医嘱使用', 'warn');
       }
     }
     if (el.hasAttribute('data-live') && el.getAttribute('data-live') === 'p-lib') {
@@ -1228,8 +1306,9 @@
         document.getElementById('p-dose').value = mp.defaultDose;
         document.getElementById('p-route').value = mp.route;
         document.getElementById('p-times').value = (mp.defaultTimes || ['09:00']).join(', ');
-        document.getElementById('p-frequency').value = inferFreqText(mp);
+        document.getElementById('p-frequency').value = mp.freqShort || inferFreqText(mp);
         document.getElementById('p-note').value = mp.tips || '';
+        if (mp.rxStatus === 'Rx') toast('处方药提醒：' + mp.name + ' 须按医生处方填写疗程', 'warn');
       }
     }
     if (el.hasAttribute('data-redflag-check')) {
@@ -1265,7 +1344,11 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.getElementById('modal-root').innerHTML) closeModal();
+    if (e.key === 'Escape') {
+      var lbR = document.getElementById('lightbox-root');
+      if (lbR && lbR.innerHTML) closeLightbox();
+      else if (document.getElementById('modal-root').innerHTML) closeModal();
+    }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('med-lib-card')) {
       e.preventDefault();
       openMedDetail(e.target.getAttribute('data-med-id'));

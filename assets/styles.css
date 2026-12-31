@@ -616,6 +616,64 @@ table.data-table { width: 100%; border-collapse: collapse; background: var(--sur
 .doctor-summary li { margin-bottom: 4px; }
 .doctor-summary pre { white-space: pre-wrap; background: var(--surface-2); padding: 14px; border-radius: 10px; font-family: var(--sans); font-size: 12.8px; color: var(--ink); }
 
+/* ---------- 药品包装图与速览卡 ---------- */
+.pack-photo-stage {
+  background: #f4f8f5; border-radius: 12px; position: relative;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+  border: 1px solid #e4ece6;
+}
+.lib-pack-stage { height: 158px; margin: -2px -2px 2px; border-radius: 14px; }
+.pack-thumb-img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform .22s ease; }
+.pack-thumb-img:hover { transform: scale(1.04); }
+.pack-float-label {
+  position: absolute; left: 8px; bottom: 8px; font-size: 10.5px; padding: 2px 7px;
+  border-radius: 999px; background: rgba(255,255,255,.92); color: #3a5a4d; border: 1px solid #dce8e1;
+  pointer-events: none; box-shadow: 0 2px 5px rgba(0,0,0,.05);
+}
+.rx-tag { background: var(--coral-soft); color: var(--coral); font-weight: 700; }
+.rx-banner {
+  background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--danger); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.7; font-weight: 600;
+}
+.detail-top-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 20px; align-items: start; }
+.pack-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.pack-photo-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 15px; padding: 10px; }
+.pack-photo-btn { width: 100%; border: none; background: transparent; padding: 0; cursor: zoom-in; display: block; }
+.pack-photo-card .pack-photo-stage { height: 195px; border-radius: 10px; }
+.pack-photo-card .pack-photo-stage img { width: 100%; height: 100%; object-fit: contain; }
+.pack-brand { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 9px; line-height: 1.45; }
+.pack-caption { font-size: 12px; color: var(--ink-2); line-height: 1.6; margin-top: 4px; text-align: left; }
+.pack-source { font-size: 10.5px; color: var(--ink-3); margin-top: 5px; text-align: left; }
+
+.spec-quick-card { background: var(--brand-soft); border-radius: 15px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent); }
+.spec-quick-card h4 { font-size: 14px; color: var(--brand); margin-bottom: 10px; }
+.spec-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px dashed color-mix(in srgb, var(--brand) 18%, transparent); font-size: 13px; }
+.spec-kv:last-of-type { border-bottom: none; }
+.spec-kv span:first-child { color: var(--ink-2); flex-shrink: 0; }
+.spec-kv strong { text-align: right; color: var(--ink); line-height: 1.45; }
+
+.guide-opt-head-left { display: flex; align-items: center; gap: 12px; }
+.guide-opt-thumb { width: 78px; height: 64px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: #f4f8f5; overflow: hidden; cursor: zoom-in; flex-shrink: 0; }
+.guide-opt-thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+#lightbox-root { position: relative; z-index: 200; }
+.lightbox-overlay {
+  position: fixed; inset: 0; z-index: 200; background: rgba(10, 24, 19, .78);
+  backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center;
+  padding: 20px; animation: fadeIn .16s ease;
+}
+.lightbox-box { max-width: min(92vw, 880px); width: 100%; background: var(--surface); border-radius: 22px; padding: 18px 22px 20px; box-shadow: var(--shadow-lg); position: relative; }
+.lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lightbox-head strong { font-size: 15px; }
+.lightbox-stage { background: #f4f8f5; border-radius: 14px; padding: 16px; max-height: 66vh; display: flex; align-items: center; justify-content: center; border: 1px solid #dfe9e2; }
+.lightbox-stage img { max-width: 100%; max-height: 60vh; object-fit: contain; border-radius: 8px; }
+.lightbox-caption { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+
+@media (max-width: 768px) {
+  .detail-top-grid { grid-template-columns: 1fr; }
+  .lib-pack-stage { height: 140px; }
+}
+
 .print-root { display: none; }
 @media print {
   .app-shell, .mobile-nav, .modal-backdrop, .toast-root { display: none !important; }

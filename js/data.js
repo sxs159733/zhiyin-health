@@ -289,6 +289,202 @@
       contraindications: ['仅限完整皮肤外用，严禁涂在破损、开放性伤口、湿疹或黏膜上', '对双氯芬酸或其他 NSAIDs 过敏者禁用', '孕期（尤其孕晚期）及哺乳期须遵医嘱'],
       interactions: ['虽然外用全身吸收少，但同时口服布洛芬等同类药前，建议咨询医生或药师更稳妥'],
       tips: '刚扭伤的 48 小时内急性期以休息、冰敷（隔毛巾）为主，不要用力揉搓涂药；慢性劳损酸痛更适合热敷配合外用。'
+    },
+    {
+      id: 'hydrotalcite', name: '铝碳酸镁咀嚼片', en: 'Hydrotalcite Chewable Tablets (如达喜)', category: '消化胃肠', tagClass: 'amber',
+      group: 'none', route: '口服', defaultDose: '1–2片（0.5g/片）', defaultTimes: ['09:30', '14:00', '21:00'],
+      tagline: '针对胃酸过多引起的烧心、反酸、胃痛（抗酸药，不是消食片）',
+      ingredients: '铝碳酸镁（Hydrotalcite）',
+      mechanism: '抗酸与胃黏膜保护剂，迅速中和过多胃酸、吸附胆酸并在胃黏膜表面形成保护层。',
+      indications: '慢性胃炎；与胃酸有关的胃部不适症状，如胃痛、胃灼热感（烧心）、酸性嗳气、饱胀等。',
+      dosage: '常见 0.5g/片：成人一次 1–2 片，一日 3 次。推荐在饭后 1–2 小时、睡前或胃部不适时嚼碎后用温开水送服（嚼碎后起效更快，不建议整片直接吞）。',
+      limits: '自行连续服用一般不超过 7 天（以所购说明书为准）；超过 7 天或反复发作需消化内科就诊。',
+      sideEffects: ['偶见便秘、稀便、口干或食欲缺乏', '大剂量长期使用可能引起血清电解质变化'],
+      contraindications: ['严重肾功能不全者慎用（铝、镁离子可能蓄积）', '低磷血症患者慎用', '对本品过敏者禁用；孕妇哺乳期及儿童用药前咨询医生'],
+      interactions: ['会吸附或延缓其他药物吸收（如部分抗生素、铁剂、左甲状腺素等），与其他口服药请间隔 1–2 小时', '不建议与其他抗酸药或抑酸药盲目叠加'],
+      tips: '关键区分：单纯“吃撑了积食打饱嗝”更适合健胃消食片类；而“烧心、反酸水、胃里火辣辣”是胃酸相关问题，铝碳酸镁这类抗酸药更对症。'
+    },
+    {
+      id: 'omeprazole', name: '奥美拉唑肠溶胶囊', en: 'Omeprazole Enteric Capsules (PPI)', category: '消化胃肠', tagClass: 'amber',
+      group: 'none', route: '口服', defaultDose: '20mg（1粒）', defaultTimes: ['07:30'],
+      tagline: '质子泵抑制剂（PPI）抑酸药，短期缓解反酸烧心',
+      ingredients: '奥美拉唑（Omeprazole）',
+      mechanism: '特异性抑制胃壁细胞质子泵（H+/K+-ATP 酶），强力持久减少胃酸分泌。',
+      indications: 'OTC 用途主要为胃酸过多引起的烧心和反酸症状的短期缓解（处方药另有胃溃疡、幽门螺杆菌根除等用途）。',
+      dosage: 'OTC 常见 20mg/粒：成人一次 1 粒（20mg），一日 1 次，晨起空腹用温开水整粒吞服（不可咀嚼、压碎或掰开胶囊外壳）。',
+      limits: 'OTC 自我药疗连续使用不得超过 7 天！7 天症状无缓解、反复发作或需长期使用者，必须到消化内科评估。',
+      sideEffects: ['头痛、腹痛、恶心、腹泻或便秘、胀气', '长期超疗程使用可能增加低镁血症、骨折、肠道菌群紊乱等风险'],
+      contraindications: ['对奥美拉唑或其他质子泵抑制剂过敏者禁用', '怀疑存在胃部器质性病变伴报警症状（吞咽困难、消瘦、黑便）时，不应自行服药掩盖症状', '婴幼儿勿自行用药；肝肾功能严重不全者遵医嘱'],
+      interactions: ['与抗血小板药氯吡格雷合用可能降低氯吡格雷疗效：正在服氯吡格雷者务必先咨询医生/药师', '抑酸后胃内 pH 升高会影响部分抗真菌药、铁剂及抗病毒药物吸收'],
+      tips: '肠溶胶囊外层包膜保护药物不被胃酸提前破坏，所以必须整粒吞服、最好早餐前 30–60 分钟吃。它是短期缓解反酸药，不是日常“养胃保健品”。'
+    },
+    {
+      id: 'berberine', name: '盐酸小檗碱片（黄连素）', en: 'Berberine Hydrochloride Tablets', category: '消化胃肠', tagClass: 'amber',
+      group: 'none', route: '口服', defaultDose: '1–3片（0.1g/片）', defaultTimes: ['08:30', '13:00', '19:00'],
+      tagline: '常见肠道感染辅助用药（黄连素），注意蚕豆病禁用',
+      ingredients: '盐酸小檗碱（Berberine Hydrochloride）',
+      mechanism: '对多种肠道细菌有抑制作用，临床常用于肠道感染引起的轻症腹泻辅助。',
+      indications: '肠道感染，如胃肠炎（以细菌/病原感染腹泻辅助为主）。',
+      dosage: '常见 0.1g/片：成人一次 1–3 片（0.1–0.3g），一日 3 次，口服。请先核对你手中药瓶每片含量。',
+      limits: '短期对症使用；服药 2–3 天腹泻无改善，或出现发热血便请及时就医，不宜长期当止泻保健药。',
+      sideEffects: ['口服不良反应较少，偶见恶心、呕吐、皮疹、药物热', '停药后多可消失'],
+      contraindications: ['溶血性贫血及葡萄糖-6-磷酸脱氢酶缺乏症（G6PD 缺乏症 / 蚕豆病）患者禁用（可诱发急性溶血）！', '对盐酸小檗碱过敏者禁用', '孕妇慎用（尤其孕早期），哺乳期及儿童严格遵医嘱或说明书'],
+      interactions: ['与含鞣质丰富的食物/浓茶同服可能降低吸收', '与蒙脱石散同服会被吸附降低效果，请间隔至少 1–2 小时'],
+      tips: '南方地区“蚕豆病”（G6PD 缺乏）人群并不少见，家族有蚕豆病史的人千万别随手抓黄连素吃。腹泻永远优先补液防脱水。'
+    },
+    {
+      id: 'huoxiang', name: '藿香正气口服液', en: 'Huoxiang Zhengqi Oral Liquid (中成药)', category: '消化胃肠', tagClass: 'amber',
+      group: 'none', route: '口服', defaultDose: '5–10ml', defaultTimes: ['10:00', '20:00'],
+      tagline: '用于风寒内伤湿滞的胃肠型感冒/呕吐腹泻（辨证中成药）',
+      ingredients: '苍术、陈皮、厚朴（姜制）、白芷、茯苓、大腹皮、生半夏、甘草浸膏、广藿香油、紫苏叶油等（以说明书为准）',
+      mechanism: '中成药，中医认为解表化湿、理气和中；临床证据质量有限，适用于特定中医证候的胃肠不适辅助。',
+      indications: '外感风寒、内伤湿滞或夏伤暑湿所致的感冒，症见头痛昏重、胸膈痞闷、脘腹胀痛、呕吐泄泻；胃肠型感冒见上述证候者。',
+      dosage: '以常见 10ml/支口服液规格为例：成人一次 5–10ml（半支至 1 支），一日 2 次，用时摇匀。不同厂家剂型规格不同，务必按药盒说明书。',
+      limits: '服药 3 天症状无缓解，或呕吐腹泻严重脱水者应立即就医，不要反复续服。',
+      sideEffects: ['偶见恶心、呕吐、皮疹、瘙痒等不良反应', '个别人服后胃部不适'],
+      contraindications: ['【酒精与头孢红线】务必分清“藿香正气水”与“藿香正气口服液”：传统藿香正气水含乙醇（酒精）40%–50%，严禁与头孢类抗生素、甲硝唑、替硝唑、呋喃唑酮同用（双硫仑样反应可致胸闷心悸休克），服后禁开车', '对本品成分过敏者禁用，酒精过敏者禁服含酒精的藿香正气水', '孕妇、儿童、肝病患者、司机服用前务必核对说明书成分表是否含乙醇'],
+      interactions: ['含乙醇的藿香正气水与头孢、甲硝唑、安眠药同服风险极高；即便是不含酒精的口服液，也不建议与抗生素自行混着乱吃'],
+      tips: '它是辨证中成药，不是“所有拉肚子/中暑都能灌一瓶”。重症中暑（高热超 40℃、意识模糊、无汗）是热射病急症，应立即脱离高温环境物理降温并拨打 120，喂药防呛咳无效。'
+    },
+    {
+      id: 'compound_anfenwan', name: '复方氨酚烷胺胶囊/片', en: 'Compound Paracetamol and Amantadine', category: '感冒呼吸', tagClass: 'blue',
+      group: 'acetaminophen', extraGroups: ['sedating_antihistamine'], route: '口服', defaultDose: '1粒（片）', defaultTimes: ['08:00', '20:00'],
+      tagline: '感康、快克等常见西药复方感冒药，含对乙酰氨基酚',
+      ingredients: '常见组方：对乙酰氨基酚 250mg、盐酸金刚烷胺 100mg、马来酸氯苯那敏 2mg、人工牛黄、咖啡因（以药盒为准）',
+      mechanism: '对乙酰氨基酚退热镇痛；金刚烷胺抗甲型流感病毒（对普通感冒其他病毒作用有限）；氯苯那敏缓解流涕打喷嚏但致嗜睡。',
+      indications: '缓解普通感冒及流行性感冒引起的发热、头痛、四肢酸痛、打喷嚏、流鼻涕、鼻塞、咽痛等症状。',
+      dosage: '常见规格：成人一次 1 粒（片），一日 2 次（早、晚各 1 次），口服（早晚各一次的设计与感冒灵一日 3 次不同，以所购说明书为准）。',
+      limits: '服用 3–5 天症状未缓解请咨询医生；不可超剂量或与其他感冒药叠服。',
+      sideEffects: ['嗜睡、头晕、乏力（含氯苯那敏）', '恶心、口干、食欲缺乏，少数人皮疹'],
+      contraindications: ['严重肝、肾功能不全者禁用', '服药期间不得驾驶、骑车、从事高空作业或操作精密机械', '孕妇及哺乳期妇女、前列腺肥大/青光眼、脑血管病史、癫痫或帕金森患者慎用或遵医嘱'],
+      interactions: ['含对乙酰氨基酚：不可与泰诺、必理通、感冒灵、氨酚黄那敏等任何含对乙酰氨基酚的药同服', '忌酒；避免与其他镇静催眠药或抗组胺药叠加'],
+      tips: '它和“感冒灵颗粒”都属于含对乙酰氨基酚的复方感冒药——二选一就行，不存在“两个一起效果加倍”，只会副作用加倍。'
+    },
+    {
+      id: 'diclofenac_oral', name: '双氯芬酸钠缓释胶囊/片', en: 'Diclofenac Sodium Sustained-Release', category: '解热镇痛', tagClass: 'coral',
+      group: 'nsaid', route: '口服', defaultDose: '0.1g（1粒/片）', defaultTimes: ['19:00'],
+      tagline: '与布洛芬同类的口服 NSAID 止痛药，切勿与布洛芬叠加',
+      ingredients: '双氯芬酸钠（Diclofenac Sodium）',
+      mechanism: '非甾体抗炎药（NSAIDs），抑制环氧合酶减少前列腺素合成，抗炎镇痛作用较强。',
+      indications: '用于缓解轻至中度疼痛如头痛、关节痛、偏头痛、牙痛、肌肉痛、神经痛、痛经（OTC 适应证以说明书为准）。',
+      dosage: '以常见 0.1g/粒（片）缓释规格为例：成人一次 1 粒（片），一日 1 次，饭后温开水整粒吞服，不可打开胶囊或嚼碎。部分规格为 50mg/粒（常见一日 2 次），务必先核对药盒上每粒含量。',
+      limits: 'OTC 镇痛自我药疗一般不超过 5 天（遵说明书），慢性关节痛长期使用须由医生评估。',
+      sideEffects: ['胃痛、恶心、消化不良、腹泻', '头晕头痛；长期或超量可致消化道出血、肝肾损伤及心血管风险'],
+      contraindications: ['消化道溃疡/出血病史或对阿司匹林及其他 NSAIDs 过敏者禁用', '孕晚期禁用（孕期其他阶段避免自行使用），冠脉搭桥围手术期禁用', '严重心肝肾功能不全者禁用；正在服抗凝药、高龄或有高血压者严格遵医嘱'],
+      interactions: ['【叠加红线】不得与布洛芬、萘普生、阿司匹林镇痛剂量等任何其他口服 NSAIDs 同时服用（本网站会自动提示叠加风险）', '与抗凝药（华法林）、抗血小板药合用增加出血风险'],
+      tips: '布洛芬、双氯芬酸、萘普生属于“同一个家族”的药，不是感冒止痛药里的不同分工。胃不好或已经吃了布洛芬，就别再补一粒双氯芬酸。'
+    },
+    {
+      id: 'ambroxol', name: '盐酸氨溴索口服溶液', en: 'Ambroxol Hydrochloride Oral Solution', category: '感冒呼吸', tagClass: 'blue',
+      group: 'none', route: '口服', defaultDose: '10ml', defaultTimes: ['08:00', '20:00'],
+      tagline: '化痰祛痰药（如沐舒坦）：适合痰多黏稠咳不出来，不治发烧',
+      ingredients: '盐酸氨溴索（Ambroxol Hydrochloride）',
+      mechanism: '黏液溶解祛痰剂，促进呼吸道黏液排出、降低痰液黏稠度并增强纤毛清除功能。',
+      indications: '用于痰液黏稠而不易咳出者（急慢性支气管炎、感冒后痰多黏稠的祛痰辅助治疗）。',
+      dosage: '不同品牌浓度不同（如 30mg/10ml 或 60mg/100ml）：成人及 12 岁以上儿童常见一次 10ml、一日 2–3 次（部分说明书前 3 天一日 3 次、随后一日 2 次），饭后用量杯量取服用。务必按瓶身标注浓度核对说明书毫升数。',
+      limits: '连续服用一般不超过 7 天；若咳嗽伴高热超过 3 天、痰中带血或呼吸困难请及时就医。',
+      sideEffects: ['偶见胃部不适、消化不良、恶心、腹泻', '极少数过敏反应（皮疹、荨麻疹）'],
+      contraindications: ['对盐酸氨溴索或溴己新过敏者禁用', '妊娠头 3 个月慎用/不推荐自行用药；哺乳期遵医嘱', '胃溃疡患者慎用；儿童须按年龄体重严格遵说明书或医嘱'],
+      interactions: ['避免自行与强效中枢性镇咳药叠加使用（抑制咳嗽后痰液反而排不出）'],
+      tips: '祛痰药和退烧药是两回事：它负责“把浓痰变稀好咳出来”，所以服后配合多喝温水效果更好。单纯干咳没痰一般不需要吃它。'
+    },
+    {
+      id: 'caoshanhu', name: '复方草珊瑚含片', en: 'Compound Caoshanhu Buccal Tablets', category: '口腔咽喉', tagClass: 'teal',
+      group: 'none', route: '含服', defaultDose: '1片', defaultTimes: ['10:00', '15:00', '20:00'],
+      tagline: '常见中成药咽喉含片，清凉缓解咽喉肿痛、声音嘶哑',
+      ingredients: '肿节风浸膏、薄荷脑、薄荷素油等（中成药组方以说明书为准）',
+      mechanism: '中成药，传统功能疏风清热、消肿止痛、清利咽喉，通过局部含服清凉舒缓咽部不适。',
+      indications: '外感风热所致的咽喉肿痛、声哑失音；急性咽喉炎属风热证者（按说明书功能主治）。',
+      dosage: '成人一次 1 片，口内含服（缓慢溶化后咽下唾液），一日数次（常见一日 4–6 次或遵说明书，不同厂家片重规格略有差异）。',
+      limits: '含服 3 天症状无缓解或咽痛加剧、发热升高，应去耳鼻喉科检查。',
+      sideEffects: ['不良反应较少，偶见胃部凉感或轻微过敏'],
+      contraindications: ['对本品成分过敏者禁用', '孕妇慎用，儿童须在成人看护下含服防噎食误吸', '糖尿病患者注意含糖辅料（可选择无糖型）'],
+      interactions: ['含服后建议间隔一段时间再喝水进食，避免马上把局部药物冲掉'],
+      tips: '属于辅助缓解咽部干痛的含片，嗓子疼伴随持续高烧或扁桃体脓点时别只靠含片硬扛。'
+    },
+    {
+      id: 'mupirocin', name: '莫匹罗星软膏', en: 'Mupirocin Ointment (百多邦等)', category: '皮肤外用', tagClass: 'purple',
+      group: 'none', route: '皮肤外用', defaultDose: '适量薄涂', defaultTimes: ['09:00', '15:00', '21:00'],
+      tagline: '外用抗生素软膏：适合脓疱疮、毛囊炎与破口处细菌感染',
+      ingredients: '莫匹罗星（Mupirocin），外用抗生素（非激素）',
+      mechanism: '抑制细菌蛋白质合成，对金黄色葡萄球菌、化脓性链球菌等革兰阳性球菌抗菌作用强。',
+      indications: '革兰阳性球菌引起的皮肤感染：脓疱病、疖肿、毛囊炎等原发性感染，以及湿疹合并感染、小面积创伤/溃疡或挤破的痘痘合并细菌感染。',
+      dosage: '局部外用涂于患处，薄薄涂一层即可，成人常规一日 3 次（必要时可用无菌纱布覆盖或敞开，遵说明书）。',
+      limits: '说明书常见疗程为 5 天（必要时可再重复 1 个疗程）；一疗程无效请就医。不可长期大面积当日常祛痘膏使用。',
+      sideEffects: ['局部偶有烧灼感、蜇刺感、瘙痒或红斑', '一般无全身吸收副作用'],
+      contraindications: ['对莫匹罗星或软膏基质（聚乙二醇）过敏者禁用', '仅限皮肤外用，避免接触眼睛、口腔和鼻腔内部（鼻内感染需专用鼻用制剂）', '孕妇哺乳期大面积使用前先咨询医生；中重度肾损伤者慎用'],
+      interactions: ['不要与化妆品或其他厚层软膏大面积混在一起涂影响吸收'],
+      tips: '普通没破皮的红肿痘、闭口粉刺涂它往往没效果；它更适合“白头脓疱、破口流黄水、细菌性毛囊炎/小疖子”这类细菌感染场景。真菌脚气涂它没用。'
+    },
+    {
+      id: 'erythromycin', name: '红霉素软膏', en: 'Erythromycin Ointment', category: '皮肤外用', tagClass: 'purple',
+      group: 'none', route: '皮肤外用', defaultDose: '适量薄涂', defaultTimes: ['09:00', '21:00'],
+      tagline: '经典便宜的外用大环内酯抗生素软膏，注意耐药与勿入眼',
+      ingredients: '红霉素（Erythromycin）',
+      mechanism: '大环内酯类抗生素，抑制细菌蛋白质合成，对革兰阳性菌及部分革兰阴性菌有抗菌活性。',
+      indications: '用于脓疱疮等化脓性皮肤病、小面积烧伤（轻度表浅烫伤清洁后）、溃疡面的感染和寻常痤疮（按说明书功能主治）。',
+      dosage: '局部外用，取适量薄涂于患处，一日 2 次。',
+      limits: '外用抗生素不建议长期连续使用；使用数日症状无改善或加重请就医。',
+      sideEffects: ['偶见局部刺激症状或过敏反应（红斑、瘙痒）'],
+      contraindications: ['对大环内酯类（红霉素、阿奇霉素、罗红霉素等）过敏者禁用', '避免接触眼睛和其他黏膜（如口、鼻等）', '孕妇及哺乳期妇女用药前应咨询医生'],
+      interactions: ['与其他外用药同涂一个部位宜错开时间'],
+      tips: '红霉素软膏用了几十年，很多皮肤葡萄球菌对它已经有耐药性，涂了没效果不要无限期加量涂。真菌感染（脚气、股癣）和病毒感染（疱疹）它都不治。'
+    },
+    {
+      id: 'calamine', name: '炉甘石洗剂', en: 'Calamine Lotion', category: '皮肤外用', tagClass: 'coral',
+      group: 'none', route: '皮肤外用', defaultDose: '适量涂搽', defaultTimes: ['10:00', '18:00', '22:00'],
+      tagline: '粉色经典止痒收敛水：蚊子包、痱子、荨麻疹瘙痒的外用护理',
+      ingredients: '炉甘石（碳酸锌）、氧化锌、甘油等',
+      mechanism: '炉甘石与氧化锌具有收敛、保护作用，温和止痒干燥，主要通过局部物理作用起效。',
+      indications: '急性瘙痒性皮肤病，如荨麻疹、痱子、虫咬皮炎等瘙痒不适的外用护理。',
+      dosage: '局部外用涂搽：使用前务必用力摇匀（静置后会分层），用棉签蘸取涂于患处，一日 2–3 次或遵说明书。',
+      limits: '外用按需短期使用；瘙痒皮疹持续超过 1 周不好转或反复发作，建议皮肤科查明原因。',
+      sideEffects: ['皮肤较干者可能觉得涂后干燥紧绷', '个别人过敏反应'],
+      contraindications: ['对本品成分过敏者禁用', '皮肤有明显破损渗液、糜烂处及眼口鼻黏膜部位避免使用（收敛干燥可能刺激创面，遵说明书）', '婴幼儿大面积使用前咨询医生'],
+      interactions: ['若同一部位还需涂其他药膏，可先涂炉甘石待干或先清洁掉干粉再涂药，咨询药师更稳妥'],
+      tips: '不含激素、基本不经皮吸收、吃了不犯困（它是外涂的！）。涂干后留下一层白粉是正常现象，下次涂之前可用温水洗净。'
+    },
+    {
+      id: 'povidone', name: '聚维酮碘溶液（碘伏）', en: 'Povidone Iodine Solution', category: '皮肤外用', tagClass: 'amber',
+      group: 'none', route: '皮肤外用', defaultDose: '适量涂擦', defaultTimes: ['09:00'],
+      tagline: '家庭外伤消毒常备（碘伏）：刺激性比酒精小，不可口服',
+      ingredients: '聚维酮碘（Povidone Iodine），常见有效碘浓度 0.5% 或 1%',
+      mechanism: '缓慢释放游离碘，破坏病原微生物蛋白质与酶结构，对细菌、真菌、病毒等有广谱消毒作用。',
+      indications: '用于皮肤、黏膜（医用相应浓度制剂）及小面积轻微创伤、擦伤、手术切口的消毒（家庭常用为皮肤消毒型碘伏，勿用于口腔内服）。',
+      dosage: '外用涂擦消毒：用消毒棉签蘸取适量碘伏，以伤口为中心由内向外涂擦创面及周围皮肤（清洁创面可先用生理盐水/清水冲净污物），一日 2–3 次或遵产品说明书。不可口服！',
+      limits: '按需要短期消毒；伤口红肿范围扩大、流脓、跳痛或伴发热请及时就医。',
+      sideEffects: ['局部短暂染色（棕黄色，清水可洗）', '少数人接触性皮炎或碘过敏'],
+      contraindications: ['对碘或聚维酮碘过敏者禁用', '甲状腺疾病患者、孕妇及新生儿避免大面积或长期频繁使用（碘可经皮吸收）', '严禁与红药水（红汞/汞溴红）涂在同一处：碘与汞可能生成有刺激性毒性的碘化汞'],
+      interactions: ['不可与红汞同用；大面积消毒后用生理盐水脱碘可遵说明书或医嘱'],
+      tips: '碘伏（聚维酮碘）和碘酒（碘酊，含酒精）不一样：碘酒刺激性强、伤口涂了剧痛还需要酒精脱碘，家庭浅表擦伤优先选碘伏。被生锈铁钉深扎或被动物咬伤，要去医院评估破伤风/狂犬病疫苗。'
+    },
+    {
+      id: 'vitamin_b2', name: '维生素 B2 片（核黄素）', en: 'Vitamin B2 / Riboflavin Tablets', category: '营养补充', tagClass: 'teal',
+      group: 'none', route: '口服', defaultDose: '1–2片（5mg/片）', defaultTimes: ['08:30', '13:00', '19:00'],
+      tagline: '核黄素补充剂：辅助防治核黄素缺乏引起的口角炎、唇舌炎',
+      ingredients: '维生素 B2（核黄素，Riboflavin）',
+      mechanism: '水溶性 B 族维生素，参与体内生物氧化与能量代谢，维持皮肤黏膜完整性。',
+      indications: '预防和治疗维生素 B2 缺乏症，如口角炎、唇干裂、舌炎、阴囊炎、结膜炎、脂溢性皮炎等。',
+      dosage: '常见 5mg/片：说明书用于缺乏防治时成人常见一次 1–2 片（5–10mg），一日 3 次，饭后口服（日常预防补充不必超量，以说明书推荐为准）。',
+      limits: '症状改善后即可按需停用；反复严重口腔溃疡单吃维生素 B2 往往不够，应查明病因。',
+      sideEffects: ['服药后尿液可能呈明亮的黄绿色——这是核黄素经尿排出的正常现象，无害，无需恐慌', '按推荐剂量服用极少不良反应'],
+      contraindications: ['对维生素 B2 过敏者禁用', '儿童用药按说明书或医嘱减量，无需长期超量补充'],
+      interactions: ['与某些药物（如甲氧氯普胺）同服可能影响吸收，常规饭后分开服用即可'],
+      tips: '嘴里起泡≠一定缺维生素！火锅鸭架吃多了或咬到舌头起的泡更常和刺激、创伤或熬夜有关。维 B2 更适合伴口角开裂、嘴唇干裂起皮的缺乏表现时辅助补充；平时多吃蛋奶瘦肉和绿叶菜。'
+    },
+    {
+      id: 'amoxicillin', name: '阿莫西林胶囊', en: 'Amoxicillin Capsules (处方药 Rx)', category: '抗感染处方', tagClass: 'coral', rxStatus: 'Rx',
+      group: 'none', route: '口服', defaultDose: '遵医嘱（常见0.25g/粒）', defaultTimes: ['07:00', '15:00', '23:00'],
+      tagline: '青霉素类处方抗生素：治敏感细菌，不治普通病毒感冒',
+      ingredients: '阿莫西林（Amoxicillin），青霉素类（β-内酰胺类）抗生素',
+      mechanism: '抑制细菌细胞壁合成使细菌溶解死亡，对敏感革兰阳性及部分阴性菌有效。对病毒完全无效。',
+      indications: '敏感菌（不产青霉素酶菌株）所致的呼吸道（中耳炎、鼻窦炎、咽炎、扁桃体炎、肺炎）、泌尿生殖道、皮肤软组织感染及幽门螺杆菌根除联合方案等——均须医生诊断后处方使用。',
+      dosage: '【以下仅为说明书参考，实际必须严格遵医嘱】常见 0.25g/粒：成人说明书常用一次 0.5g（2 粒），每 6–8 小时 1 次，一日剂量一般不超过 4g（部分感染采用 0.5g 每 8 小时或 1g 每 12 小时方案）。医生会根据感染部位、年龄与肾功能开具具体疗程。',
+      limits: '严格按处方完成规定疗程！不可吃两天不疼了就停药，也不可把上次剩的胶囊拿出来随便吃。',
+      sideEffects: ['恶心、呕吐、腹泻等胃肠道反应', '皮疹、药物热、过敏性休克（青霉素类最严重风险）', '长期用可致二重感染（如口腔念珠菌）'],
+      contraindications: ['青霉素过敏或青霉素皮试阳性者绝对禁用！', '口服青霉素制剂前通常需按说明书/医院规定做青霉素皮试；有哮喘、花粉症等过敏体质者须提前告知医生', '严重肾功能不全者须医生调整剂量与间隔'],
+      interactions: ['丙磺舒可延缓其排泄导致血药浓度升高', '服药期间若出现全身风团皮疹、胸闷气短、喉咙发紧、头晕冷汗，立即停用并拨打 120（警惕急性过敏性休克）'],
+      tips: '普通病毒性感冒、单纯着凉流鼻涕、熬夜嗓子干通常不需要抗生素。什么时候该用抗生素，交给血常规/咽拭子等检查判断和医生处方决定。'
     }
   ];
 
@@ -672,6 +868,129 @@
 
     return { triggers: triggers, symptoms: symptoms, meds: meds, medLogs: medLogs, dailyLogs: dailyLogs };
   }
+
+  /* 包装参考图（本仓库本地存放，点击可放大查看）
+   * 仅作外观识别与品牌规格对照参考，版权归品牌方或图片提供平台所有；不同批次/品牌/规格外观可能不同。
+   */
+  var PACKAGING_MAP = {
+    ibuprofen: [
+      { src: './assets/packaging/ibuprofen.jpg', brand: '缓释胶囊示例：芬必得布洛芬缓释胶囊（常见 0.3g/粒）', caption: '缓释剂型：一次 1 粒、一日 2 次（早、晚），整粒吞服，不能掰开。', domain: 'img0.miaoshoucdn.com' },
+      { src: './assets/packaging/ibuprofen_tablet.jpg', brand: '普通片示例：布洛芬片（常见 0.1g/片）', caption: '普通片：折算单次 0.2g（0.1g/片即一次 2 片），间隔 4–6 小时按需，24 小时不超过 4 个用药频次。', domain: 'mall-img-cdn.miaoshou.com' }
+    ],
+    acetaminophen: [{ src: './assets/packaging/acetaminophen.jpg', brand: '泰诺林（对乙酰氨基酚制剂）', caption: '泰诺林常见包装参考。注意区分“普通片 0.5g”与“缓释片 0.65g”：缓释片一般间隔 8 小时服、次数更少，不可照搬普通片间隔！', domain: 'image.jianke.com' }],
+    compound_cold: [{ src: './assets/packaging/compound_cold.jpg', brand: '999 感冒灵颗粒', caption: '复方感冒药包装示例：内含对乙酰氨基酚与氯苯那敏，服后易困、勿与泰诺叠加。', domain: 'drug-platform.cdn.bcebos.com' }],
+    jianwei: [{ src: './assets/packaging/jianwei.jpg', brand: '江中健胃消食片', caption: '注意看清盒面标注的每片规格（0.5g 或 0.8g），片数吃法随规格不同。', domain: 'img.familydoctor.com.cn' }],
+    smectite: [{ src: './assets/packaging/smectite.jpg', brand: '思密达 蒙脱石散', caption: '常见 3g/袋：成人一次 1 袋、一日 3 次，与其他药间隔 1–2 小时。', domain: 'image.jianke.com' }],
+    ors: [{ src: './assets/packaging/ors.jpg', brand: '口服补液盐（III）', caption: '认准包装上“口服补液盐（III）”字样；冲调水量严格按袋上说明书（常见兑 250ml 温开水）。', domain: 'm.360buyimg.com' }],
+    chlorhexidine: [{ src: './assets/packaging/chlorhexidine.jpg', brand: '复方氯己定含漱液（盒+瓶）', caption: '外盒+漱口水瓶包装：含漱后吐出、绝不吞咽，连用不超过说明书上限（常见 5–7 天）。', domain: 'img0.miaoshoucdn.com' }],
+    xidian: [{ src: './assets/packaging/xidian.jpg', brand: '华素片 西地碘含片', caption: '常见 1.5mg/片：口内慢慢含化勿直接吞；碘过敏及甲状腺疾病患者慎用。', domain: 'image.jianke.com' }],
+    xiguashuang: [{ src: './assets/packaging/xiguashuang.jpg', brand: '三金 桂林西瓜霜喷剂（盒+瓶）', caption: '喷剂包装：喷头对准患处外喷药粉，注意区分喷剂与含片剂型。', domain: 'm.360buyimg.com' }],
+    acyclovir_cream: [{ src: './assets/packaging/acyclovir_cream.jpg', brand: '阿昔洛韦乳膏（盒+软管）', caption: '仅限口唇周围皮肤外用，治单纯疱疹；不能涂舌头和口腔里面！', domain: 'image.jianke.com' }],
+    bpo: [{ src: './assets/packaging/bpo.jpg', brand: '班赛 Benzac AC 过氧化苯甲酰凝胶', caption: '常见浓度 2.5% 或 5%：薄涂红肿痘，注意漂白有色枕套毛巾。', domain: 'img.jianke.com' }],
+    adapalene: [{ src: './assets/packaging/adapalene.jpg', brand: '达芙文 Differin 阿达帕林凝胶 0.1%', caption: '蓝白配色经典包装：夜间豌豆大小薄涂易长痘区域，孕期/备孕禁用。', domain: 'image.jianke.com' }],
+    clindamycin_gel: [{ src: './assets/packaging/clindamycin_gel.jpg', brand: '克林霉素磷酸酯凝胶', caption: '外用抗生素凝胶：不建议单独长期连用超过 4 周，防耐药。', domain: 'image.jianke.com' }],
+    loratadine: [{ src: './assets/packaging/loratadine.jpg', brand: '开瑞坦 氯雷他定片（10mg）', caption: '常见 10mg/片：成人一次 1 片、一日 1 次，嗜睡副作用相对少。', domain: 'image.jianke.com' }],
+    cetirizine: [{ src: './assets/packaging/cetirizine.jpg', brand: '盐酸西替利嗪片（仙特明等）', caption: '常见 10mg/片：一日 1 次，服后若困倦勿开车。', domain: 'image.jianke.com' }],
+    saline_nasal: [{ src: './assets/packaging/saline_nasal.jpg', brand: '生理性海水鼻腔喷雾器（盒+瓶）', caption: '认准“生理性海水”或“0.9%氯化钠”；非血管收缩剂，无药物性鼻炎依赖。', domain: 'image.jianke.com' }],
+    diclofenac_gel: [{ src: './assets/packaging/diclofenac_gel.jpg', brand: '扶他林 双氯芬酸二乙胺乳胶剂', caption: '乳胶剂（外用）：涂完整皮肤，勿与口服双氯芬酸/布洛芬大面积叠加。', domain: '药店商品实拍图' }],
+    hydrotalcite: [{ src: './assets/packaging/hydrotalcite.jpg', brand: '达喜 铝碳酸镁咀嚼片', caption: '粉金配色包装：0.5g/片常见，饭后 1–2 小时或睡前嚼碎服。', domain: 'image.jianke.com' }],
+    omeprazole: [{ src: './assets/packaging/omeprazole.jpg', brand: '奥美拉唑肠溶胶囊（常见 20mg/粒）', caption: 'OTC 自疗一次 1 粒、一日 1 次晨起整粒吞，连续自用不超过 7 天。', domain: 'img0.miaoshoucdn.com' }],
+    berberine: [{ src: './assets/packaging/berberine.jpg', brand: '盐酸小檗碱片（黄连素片）', caption: '常见小药瓶包装（0.1g/片）：G6PD 缺乏（蚕豆病）者绝对禁用。', domain: 'image.jianke.com' }],
+    huoxiang: [{ src: './assets/packaging/huoxiang.jpg', brand: '太极 藿香正气口服液', caption: '盒面明确写“口服液”的一般不含酒精；“藿香正气水”含酒精忌与头孢同服，两者别买混！', domain: 'image.jianke.com' }],
+    compound_anfenwan: [{ src: './assets/packaging/compound_anfenwan.jpg', brand: '复方氨酚烷胺胶囊（快克等常见包装）', caption: '常见早晚各 1 粒：含对乙酰氨基酚，不能与泰诺/感冒灵叠加。', domain: 'image.jianke.com' }],
+    diclofenac_oral: [{ src: './assets/packaging/diclofenac_oral.jpg', brand: '双氯芬酸钠缓释胶囊（0.1g）', caption: '蓝白缓释胶囊包装：口服 NSAID，严禁与布洛芬同服叠加。', domain: 'img08.zk100.com' }],
+    ambroxol: [{ src: './assets/packaging/ambroxol.jpg', brand: '沐舒坦 盐酸氨溴索口服溶液', caption: '盒+口服溶液包装：先核对每毫升浓度（如 30mg/10ml）再按说明书量取毫升数。', domain: 'image.jianke.com' }],
+    caoshanhu: [{ src: './assets/packaging/caoshanhu.jpg', brand: '江中 复方草珊瑚含片', caption: '口内含服勿吞嚼；服药 3 天咽痛不缓解就医检查。', domain: 'img.yilingshop.com' }],
+    mupirocin: [{ src: './assets/packaging/mupirocin.jpg', brand: '百多邦 莫匹罗星软膏', caption: '浅绿白配色软膏盒：外用抗生素，适合破口/脓疱细菌感染，连用疗程一般不超过 5 天一疗程。', domain: 'image.jianke.com' }],
+    erythromycin: [{ src: './assets/packaging/erythromycin.jpg', brand: '红霉素软膏（盒+软管）', caption: '红白软膏盒经典外观：薄涂一日 2 次，勿涂眼睛口鼻黏膜。', domain: 'image.jianke.com' }],
+    calamine: [{ src: './assets/packaging/calamine.jpg', brand: '炉甘石洗剂（粉色悬浊液）', caption: '粉红色分层液体是正常物理沉淀：用前必须摇匀再涂！', domain: 'image.jianke.com' }],
+    povidone: [{ src: './assets/packaging/povidone.jpg', brand: '聚维酮碘溶液（碘伏）棕色瓶', caption: '深棕色瓶身是避光设计：仅外用消毒，不可口服，勿与红药水混涂。', domain: 'image.jianke.com' }],
+    vitamin_b2: [{ src: './assets/packaging/vitamin_b2.jpg', brand: '维生素 B2 片（药瓶标签特写）', caption: '小白瓶/小黄瓶片剂常见；服后尿色变亮黄属于正常现象。', domain: 'drug-platform.cdn.bcebos.com' }],
+    amoxicillin: [{ src: './assets/packaging/amoxicillin.jpg', brand: '阿莫西林胶囊（处方抗生素）', caption: '【处方药】青霉素过敏者禁用！必须由医生开处方并遵医嘱服完整疗程。', domain: 'image.jianke.com' }]
+  };
+
+  var FREQ_SHORT_MAP = {
+    ibuprofen: '普通片间隔 4–6h 按需；缓释胶囊每日 2 次',
+    acetaminophen: '普通片间隔 4–6h（缓释片间隔 8h）',
+    compound_cold: '每日 3 次（常见说明书）',
+    jianwei: '每日 3 次嚼服',
+    smectite: '每日 3 次',
+    ors: '腹泻期间少量多次随时口服',
+    chlorhexidine: '每日 2 次（早晚刷牙后）',
+    xidian: '一日 3–4 次口内含服',
+    xiguashuang: '一日数次局部喷敷（常见 3–4 次）',
+    acyclovir_cream: '白天每 2 小时或每日 4–6 次',
+    bpo: '从每晚 1 次起，耐受后遵说明书',
+    adapalene: '每晚 1 次（初期可隔晚建立耐受）',
+    clindamycin_gel: '常见每日 2 次（早晚）',
+    loratadine: '每日 1 次',
+    cetirizine: '每日 1 次（可晚间服）',
+    saline_nasal: '按需一日数次喷鼻',
+    diclofenac_gel: '每日 3–4 次外用揉擦',
+    hydrotalcite: '每日 3 次嚼服（饭后 1–2h/睡前）',
+    omeprazole: '每日 1 次（晨起空腹整粒吞）',
+    berberine: '每日 3 次口服',
+    huoxiang: '每日 2 次（用时摇匀）',
+    compound_anfenwan: '每日 2 次（早、晚各 1 次）',
+    diclofenac_oral: '0.1g 缓释规格每日 1 次（50mg 规格见说明书）',
+    ambroxol: '常见每日 2–3 次饭后服',
+    caoshanhu: '一日数次口内含服（遵说明书）',
+    mupirocin: '每日 3 次局部薄涂',
+    erythromycin: '每日 2 次薄涂',
+    calamine: '每日 2–3 次涂搽（用前摇匀）',
+    povidone: '按需每日数次局部消毒',
+    vitamin_b2: '缺乏防治常见每日 3 次饭后服',
+    amoxicillin: '严格遵医嘱（常见每 6–8 小时或每 8/12 小时）'
+  };
+
+  MED_LIBRARY.forEach(function (m) {
+    if (PACKAGING_MAP[m.id]) m.packaging = PACKAGING_MAP[m.id];
+    if (!m.rxStatus) m.rxStatus = 'OTC';
+    m.freqShort = FREQ_SHORT_MAP[m.id] || m.frequencyText || '按说明书';
+  });
+
+  // 将新增药品挂载到相关症状向导的用药参考
+  GUIDES.mouth_blister.options.push({ medId: 'vitamin_b2', fit: '适合辅助：如果口舌问题常伴口角开裂、嘴唇干裂起皮，提示可能有核黄素（维生素B2）缺乏。', note: '偶尔吃辣咬到起泡不全是缺维生素；服后尿色变亮黄是正常现象。' });
+  GUIDES.acne.options.push({ medId: 'mupirocin', fit: '特定情况参考：痘痘已经破了口、有黄色脓头或局部明显细菌感染（化脓性毛囊炎样）时短期外用。', note: '普通闭口粉刺和没破的红肿痘用它效果不佳；它是抗生素软膏，不建议超疗程连用。' });
+  GUIDES.cold_fever.options.push({ medId: 'compound_anfenwan', fit: '备选复方制剂：感冒引起的发热头痛、四肢酸痛、鼻塞流涕同时存在，想早晚各吃 1 粒的剂型。', note: '与感冒灵属同类复方药（二选一），含对乙酰氨基酚和氯苯那敏，严禁与泰诺叠加、勿开车！' });
+  GUIDES.cold_fever.options.push({ medId: 'ambroxol', fit: '附加对症参考：感冒到后半程痰液变黄变稠、咳嗽时痰卡在喉咙肺里咳不出来（它不退烧！）。', note: '它是祛痰化痰药而非镇咳退烧药；不同品牌浓度不同，按瓶身浓度核对毫升数。' });
+  GUIDES.throat.options.push({ medId: 'caoshanhu', fit: '适合参考：风热型咽喉肿痛、嗓子干哑的局部清凉舒缓含服。', note: '口内慢慢含化，含后别立刻喝水冲掉；3 天不缓解就医。' });
+  GUIDES.indigestion.options.push({ medId: 'hydrotalcite', fit: '胃酸型参考：如果你不是单纯吃撑胀，而是反酸水、烧心、胃里火辣辣痛，这类抗酸药更对症。', note: '嚼碎服；与其他口服药间隔 1–2 小时；自用不超 7 天。' });
+  GUIDES.indigestion.options.push({ medId: 'omeprazole', fit: '抑酸短期参考：反复烧心、反酸影响到生活且没有报警症状时的短期 OTC 抑酸药。', note: '晨起空腹整粒吞服不可嚼碎；OTC 连用绝不超过 7 天，反复发作看消化内科。' });
+  GUIDES.diarrhea.options.push({ medId: 'berberine', fit: '肠道感染辅助参考：进食不洁后轻症肠道感染腹泻的辅助用药（黄连素）。', note: '蚕豆病（G6PD 缺乏）患者绝对禁用！与蒙脱石散间隔 1–2 小时。' });
+  GUIDES.diarrhea.options.push({ medId: 'huoxiang', fit: '辨证中成药参考：怕冷头重、恶心呕吐伴随腹泻（中医属外感风寒内伤湿滞的胃肠型感冒）。', note: '不是万能止泻药；认准“口服液”（一般不含酒精）还是“藿香正气水”（含酒精严禁配头孢）！' });
+  GUIDES.allergy.options.push({ medId: 'calamine', fit: '外用止痒辅助：蚊虫叮咬、皮肤起风团荨麻疹很痒时涂搽止痒，怕口服抗过敏药犯困的人可作局部补充。', note: '用前摇匀；皮肤有破损流水渗液处避开，不含激素也不嗜睡。' });
+
+  GUIDES.skin_wound = {
+    id: 'skin_wound', title: '轻微擦伤 / 破口消毒护理', subtitle: '划破皮、擦破皮、小伤口红肿怎么清洁与选外用药',
+    area: 'body', icon: '🩹', color: 'teal',
+    overview: '家里最常见的外伤就是磕碰擦破皮、被纸或金属边划一道小口。正确处理顺序永远是“先冲洗清洁 → 再碘伏消毒 → 浅表干燥伤口可不涂药，有渗液化脓迹象再短期用外用抗菌软膏”。不要往新鲜伤口上乱撒药粉或倒双氧水猛搓。',
+    differentials: [
+      { name: '浅表干净的小擦伤', clues: '表皮破了一点、少量渗血或组织液，伤口不深也没污物：清水/生理盐水冲洗 + 碘伏消毒，保持干净通常自己长好。' },
+      { name: '伤口伴细菌感染迹象', clues: '伤口周围红晕扩大、肿痛加重、流黄白色脓液或结痂下有脓：可短期外用莫匹罗星等抗菌软膏，加重看外科。' },
+      { name: '危险伤口（非家庭护理）', clues: '生锈铁钉深扎刺伤、刀割深口见脂肪/肌肉、动物抓咬伤、大面积烧烫伤、异物嵌在里面拔不出——去医院清创/注射疫苗。' }
+    ],
+    redFlags: [
+      '伤口深、长或裂开明显，按压 10–15 分钟仍血流不止',
+      '被生锈铁器深扎、泥土污染深的刺伤，或狗、猫、蝙蝠等动物咬伤抓伤（需就医评估破伤风/狂犬病暴露预防）',
+      '伤口红肿热痛范围不断扩大、流出大量脓液、有红线沿肢体向上蔓延，或伴发热',
+      '面部/关节部位较深创伤、异物扎入无法安全取出，或头面部严重碰撞'
+    ],
+    care: [
+      { title: '先冲干净，别只消毒不洗', text: '用流动清水或生理盐水冲洗伤口几分钟，把泥沙、灰尘等异物冲掉；干净比什么药都重要。出血时用干净纱布持续按压止血。' },
+      { title: '碘伏由内向外涂擦', text: '用一次性消毒棉签蘸碘伏，从伤口中心向外画圈涂擦周围皮肤，一根棉签用一次就换新的，不要来回污染瓶口。' },
+      { title: '保护创面，别手欠抠痂', text: '保持伤口清洁干燥，浅表破口可用透气创可贴或无菌纱布保护（每日更换，湿了及时换）；结痂让它自然脱落，抠掉容易留疤感染。' }
+    ],
+    options: [
+      { medId: 'povidone', fit: '首选基础消毒：几乎所有干净浅表小擦伤、小划伤的消毒都先用它（刺激性比酒精小很多）。', note: '仅外用不可口服；严禁与红药水同涂；深刺伤仅靠涂碘伏不够。' },
+      { medId: 'mupirocin', fit: '抗菌外用首选参考之一：伤口出现脓头、黄脓渗出或毛囊红肿感染迹象时薄涂（5 天一疗程参考）。', note: '短期薄涂即可；莫匹罗星过敏者禁用，避免涂进眼口。' },
+      { medId: 'erythromycin', fit: '备选外用软膏：小面积化脓性皮肤创面或轻度表浅烫破皮清洁后的辅助抗菌（按说明书适应证）。', note: '大环内酯过敏禁用；细菌耐药性相对常见，几天不好请就医。' }
+    ],
+    doctorText: '深刺伤、污染重或铁锈污染的伤口请尽快去急诊/外科处理（医生会根据你的破伤风疫苗接种史决定要不要打加强针）；动物咬伤请去狂犬病暴露预防处置门诊规范处理。',
+    dept: '急诊外科 / 普通外科门诊'
+  };
+
+  SYMPTOM_CATALOG.push({ id: 'minor_wound', name: '轻微擦伤 / 破口消毒', short: '皮肤破口', area: 'body', guideId: 'skin_wound', hints: ['创伤', '磕碰', '划伤'] });
 
   window.ZY_DATA = {
     TRIGGER_CATEGORIES: TRIGGER_CATEGORIES,

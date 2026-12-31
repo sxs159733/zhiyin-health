@@ -429,7 +429,7 @@
 
   /* ==================== 3. 症状用药参考 ==================== */
   function guideOrder() {
-    return ['mouth_blister', 'acne', 'cold_fever', 'throat', 'indigestion', 'diarrhea', 'allergy', 'muscle_ache'];
+    return ['mouth_blister', 'acne', 'cold_fever', 'throat', 'indigestion', 'diarrhea', 'allergy', 'muscle_ache', 'skin_wound'];
   }
 
   function guideEmoji(id) {
@@ -466,8 +466,11 @@
       var safety = ZY.checkOptionSafety(med);
       var contraPreview = med.contraindications.slice(0, 2).join('；');
       return '<div class="guide-opt-card">' +
-        '<div class="opt-head"><div class="opt-name">' + esc(med.name) + '<small>' + esc(med.en) + '</small></div>' +
-          '<div class="chip-row"><span class="badge badge-gray">' + esc(med.category) + '</span><span class="badge badge-teal">' + esc(med.route) + '</span></div></div>' +
+        '<div class="opt-head"><div class="guide-opt-head-left">' +
+          (med.packaging && med.packaging[0] ? '<button type="button" class="guide-opt-thumb" data-action="zoom-pack" data-med-id="' + med.id + '" data-pack-idx="0" title="点击放大查看药盒包装"><img src="' + esc(med.packaging[0].src) + '" alt="' + esc(med.name) + '包装图" loading="lazy" /></button>' : '') +
+          '<div><div class="opt-name">' + esc(med.name) + '<small>' + esc(med.en) + '</small></div>' +
+          '<div class="chip-row mt-8"><span class="badge ' + (med.rxStatus === 'Rx' ? 'rx-tag' : 'badge-teal') + '">' + (med.rxStatus === 'Rx' ? '处方药 Rx' : 'OTC 非处方') + '</span><span class="badge badge-gray">' + esc(med.category) + '</span><span class="badge badge-gray">' + esc(med.route) + '</span></div></div></div>' +
+          '<span class="badge badge-blue">单次参考：' + esc(med.defaultDose) + '</span></div>' +
         '<div class="opt-fit"><strong>适合参考的情形：</strong>' + esc(opt.fit) + '</div>' +
         '<div class="opt-dose-box"><strong>用法用量（成人常见规格示例）：</strong>' + esc(med.dosage) + '<div class="small mt-8" style="color:var(--brand)"><strong>疗程/上限：</strong>' + esc(med.limits) + '</div></div>' +
         '<div class="opt-caution">⚠ 禁忌速览：' + esc(contraPreview) + '（完整禁忌请点下方“药品科普详情”）</div>' +
@@ -817,8 +820,8 @@
       '<div class="section-head"><h3 class="section-title">先记住这 4 条用药底线</h3><span class="small muted">避免最常见的“好心办坏事”</span></div>' +
       '<div class="myth-grid">' + myths + '</div>' +
       '<div class="card card-pad mb-16">' +
-        '<div class="toolbar" style="margin-bottom:12px"><div class="search-box" style="flex:1;max-width:520px">' + icon('i-search') + '<input class="input" id="lib-q" placeholder="搜药名、英文成分或症状关键词，如：布洛芬 / 积食 / 痘痘…" value="' + esc(f.q) + '" /></div>' +
-          '<span class="small muted">共收录 ' + D.MED_LIBRARY.length + ' 种常用非处方药及护理制剂</span></div>' +
+        '<div class="toolbar" style="margin-bottom:12px"><div class="search-box" style="flex:1;max-width:520px">' + icon('i-search') + '<input class="input" id="lib-q" style="width:100%" placeholder="搜药名、品牌（达喜/班赛）、成分或症状…" value="' + esc(f.q) + '" /></div>' +
+          '<span class="small muted">共收录 ' + D.MED_LIBRARY.length + ' 种常见药品（含包装图、规格用量与 OTC/处方标识）</span></div>' +
         '<div class="chip-row">' + chips + '</div>' +
       '</div>' +
       '<div id="lib-results">' + renderLibraryResultsInner() + '</div>';
@@ -830,23 +833,31 @@
     var list = D.MED_LIBRARY.filter(function (m) {
       if (f.category !== '全部' && m.category !== f.category) return false;
       if (q) {
-        var hay = (m.name + ' ' + m.en + ' ' + m.tagline + ' ' + m.indications + ' ' + m.category + ' ' + m.ingredients).toLowerCase();
+        var brands = (m.packaging || []).map(function (p) { return p.brand || ''; }).join(' ');
+        var hay = (m.name + ' ' + m.en + ' ' + m.tagline + ' ' + m.indications + ' ' + m.category + ' ' + m.ingredients + ' ' + brands).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
     });
     if (!list.length) {
-      return '<div class="card">' + emptyState('🔍', '没有找到匹配的药品', '换个关键词试试（如成分名或症状名），或在自定义用药里直接输入药名。') + '</div>';
+      return '<div class="card">' + emptyState('🔍', '没有找到匹配的药品', '换个关键词试试（如成分名、品牌名或症状名），或在自定义用药里直接输入药名。') + '</div>';
     }
     return '<div class="med-lib-grid">' + list.map(function (m) {
-      var firstChar = m.name.charAt(0);
       var extraTag = m.id === 'adapalene' ? '<span class="tag tag-coral">孕期禁用</span>' : (m.extraGroups && m.extraGroups.indexOf('sedating_antihistamine') !== -1 ? '<span class="tag tag-amber">嗜睡勿开车</span>' : '');
+      var packHtml = '';
+      if (m.packaging && m.packaging[0]) {
+        packHtml = '<div class="pack-photo-stage lib-pack-stage">' +
+          '<img class="pack-thumb-img" src="' + esc(m.packaging[0].src) + '" alt="' + esc(m.name) + '药盒包装" loading="lazy" data-action="zoom-pack" data-med-id="' + m.id + '" data-pack-idx="0" />' +
+          '<span class="pack-float-label">' + (m.packaging.length > 1 ? m.packaging.length + ' 种规格包装 · 点图放大' : '包装参考 · 点图放大') + '</span>' +
+        '</div>';
+      }
       return '<div class="card med-lib-card" data-action="open-med-detail" data-med-id="' + m.id + '" role="button" tabindex="0">' +
-        '<div class="med-lib-top"><div class="med-avatar ' + m.tagClass + '">' + esc(firstChar) + '</div>' +
+        packHtml +
+        '<div class="med-lib-top"><div class="med-avatar ' + m.tagClass + '">' + esc(m.name.charAt(0)) + '</div>' +
           '<div><h3 style="font-size:16px">' + esc(m.name) + '</h3><div class="med-en">' + esc(m.en) + '</div></div></div>' +
-        '<div class="tag-row"><span class="tag tag-teal">' + esc(m.category) + '</span><span class="tag">' + esc(m.route) + '</span>' + extraTag + '</div>' +
+        '<div class="tag-row"><span class="tag ' + (m.rxStatus === 'Rx' ? 'rx-tag' : 'tag-teal') + '">' + (m.rxStatus === 'Rx' ? '处方药 Rx' : 'OTC') + '</span><span class="tag">' + esc(m.category) + '</span><span class="tag">' + esc(m.route) + '</span>' + extraTag + '</div>' +
         '<p class="med-tagline">' + esc(m.tagline) + '</p>' +
-        '<div class="med-card-foot"><span>成人典型：' + esc(m.defaultDose) + '</span><span style="color:var(--brand);font-weight:600">查看说明书 →</span></div>' +
+        '<div class="med-card-foot"><span>单次参考：' + esc(m.defaultDose) + '</span><span style="color:var(--brand);font-weight:600">包装与用量 →</span></div>' +
       '</div>';
     }).join('') + '</div>';
   }
